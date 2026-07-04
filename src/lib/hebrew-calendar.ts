@@ -86,6 +86,28 @@ export function hebrewFromGregorian(date: Date): HebrewDate {
   return hebrewFromFixed(fixedFromGregorian(date.getFullYear(), date.getMonth() + 1, date.getDate()));
 }
 
+function gregorianFromFixed(date: number): { year: number; month: number; day: number } {
+  const d0 = date - GREGORIAN_EPOCH;
+  const n400 = quot(d0, 146097);
+  const d1 = mod(d0, 146097);
+  const n100 = quot(d1, 36524);
+  const d2 = mod(d1, 36524);
+  const n4 = quot(d2, 1461);
+  const d3 = mod(d2, 1461);
+  const n1 = quot(d3, 365);
+  const year = 400 * n400 + 100 * n100 + 4 * n4 + n1 + (n100 === 4 || n1 === 4 ? 0 : 1);
+  const priorDays = date - fixedFromGregorian(year, 1, 1);
+  const correction = date < fixedFromGregorian(year, 3, 1) ? 0 : (isGregorianLeap(year) ? 1 : 2);
+  const month = quot(12 * (priorDays + correction) + 373, 367);
+  const day = date - fixedFromGregorian(year, month, 1) + 1;
+  return { year, month, day };
+}
+
+export function gregorianFromHebrew(y: number, m: number, d: number): Date {
+  const g = gregorianFromFixed(fixedFromHebrew(y, m, d));
+  return new Date(g.year, g.month - 1, g.day);
+}
+
 // Hebrew letter formatting (gematria) with geresh/gershayim.
 const ONES = ["", "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט"];
 const TENS = ["", "י", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "צ"];
