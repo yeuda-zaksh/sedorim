@@ -8,6 +8,7 @@ import {
 } from "@/lib/kollel-store";
 import { useSettings } from "@/lib/settings-store";
 import { formatHebrewDate } from "@/lib/hebrew-calendar";
+import { HebrewDatePicker } from "@/components/hebrew-date-picker";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/attendance")({
@@ -200,7 +201,9 @@ function AttendancePage() {
         <CalendarDays className="size-4 text-muted-foreground" />
         <input type="date" value={date} onChange={(e) => setDate(e.target.value)}
           className="rounded-md border border-input bg-card px-3 py-1.5 text-sm" />
-        <span className="text-xs text-muted-foreground">{heDate}</span>
+        <span className="text-xs text-muted-foreground">|</span>
+        <HebrewDatePicker value={date} onChange={setDate} />
+        <span className="text-xs text-muted-foreground mr-auto">{heDate}</span>
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
