@@ -114,7 +114,7 @@ function SearchPage() {
           >
             <option value="all">כל הסוגים</option>
             <option value="seder">סדרים</option>
-            <option value="learning">לימוד נוסף</option>
+            <option value="learning">סדרים נוספים</option>
           </select>
           <input
             type="date"
@@ -219,7 +219,7 @@ function SearchPage() {
             className="row-pad flex items-center gap-4 hover:bg-accent/40 pressable"
           >
             <div className="w-16 shrink-0 text-xs font-semibold text-muted-foreground">
-              {r.kind === "seder" ? "נוכחות" : "לימוד נוסף"}
+              {r.kind === "seder" ? "נוכחות" : "סדרים נוספים"}
             </div>
             <div className="flex-1 min-w-0">
               <div className="truncate text-sm font-medium">{r.title}</div>

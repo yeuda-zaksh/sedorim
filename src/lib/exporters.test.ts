@@ -172,7 +172,7 @@ describe("exportXlsxWorkbook", () => {
 
   it("writes the three expected sheets", async () => {
     const wb = await workbookFor([entry("2026-07-08")], [lesson()]);
-    expect(wb.SheetNames).toEqual(["סדרים", "לימוד נוסף", "סיכום חודשי"]);
+    expect(wb.SheetNames).toEqual(["סדרים", "סדרים נוספים", "סיכום חודשי"]);
   });
 
   it("marks the workbook right-to-left", async () => {
@@ -229,13 +229,13 @@ describe("exportXlsxWorkbook", () => {
 
   it("writes the learning sheet with hours alongside minutes", async () => {
     const wb = await workbookFor([], [lesson({ minutes: 90 })]);
-    const [row] = XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets["לימוד נוסף"]);
+    const [row] = XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets["סדרים נוספים"]);
     expect(row).toMatchObject({ דקות: 90, שעות: 1.5, מסגרת: "כולל ערב", מקור: "ידני" });
   });
 
   it("doubles a תענית דיבור lesson in the effective column only", async () => {
     const wb = await workbookFor([], [lesson({ minutes: 45, tanitDibur: true })]);
-    const [row] = XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets["לימוד נוסף"]);
+    const [row] = XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets["סדרים נוספים"]);
     expect(row).toMatchObject({ דקות: 45, נחשב: 90, "תענית דיבור": "כן" });
   });
 
@@ -248,13 +248,13 @@ describe("exportXlsxWorkbook", () => {
         lesson({ id: "c", source: "timer" }),
       ],
     );
-    const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets["לימוד נוסף"]);
+    const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets["סדרים נוספים"]);
     expect(rows.map((r) => r["מקור"])).toEqual(["ידני", "טווח שעות", "טיימר"]);
   });
 
   it("rounds the hours column to two places", async () => {
     const wb = await workbookFor([], [lesson({ minutes: 100 })]);
-    const [row] = XLSX.utils.sheet_to_json<Record<string, number>>(wb.Sheets["לימוד נוסף"]);
+    const [row] = XLSX.utils.sheet_to_json<Record<string, number>>(wb.Sheets["סדרים נוספים"]);
     expect(row["שעות"]).toBe(1.67);
   });
 
@@ -267,7 +267,7 @@ describe("exportXlsxWorkbook", () => {
         lesson({ id: "c", framework: "bein-hazmanim" }),
       ],
     );
-    const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets["לימוד נוסף"]);
+    const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets["סדרים נוספים"]);
     expect(rows.map((r) => r["מסגרת"])).toEqual(["כולל ערב", "תורתו בידו", "ישיבת בין הזמנים"]);
   });
 
@@ -321,12 +321,12 @@ describe("exportXlsxWorkbook", () => {
       ],
     );
     const rows = XLSX.utils.sheet_to_json<Record<string, number>>(wb.Sheets["סיכום חודשי"]);
-    expect(rows[0]["לימוד נוסף"]).toBe(30);
+    expect(rows[0]["סדרים נוספים"]).toBe(30);
   });
 
   it("still writes all three sheets with nothing to export", async () => {
     const wb = await workbookFor([], []);
-    expect(wb.SheetNames).toEqual(["סדרים", "לימוד נוסף", "סיכום חודשי"]);
+    expect(wb.SheetNames).toEqual(["סדרים", "סדרים נוספים", "סיכום חודשי"]);
   });
 
   it("defaults the filename to the date", async () => {

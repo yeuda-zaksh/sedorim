@@ -157,7 +157,7 @@ function CalendarView() {
           {(
             [
               ["נוכחות", showAtt, setShowAtt],
-              ["לימוד נוסף", showLearn, setShowLearn],
+              ["סדרים נוספים", showLearn, setShowLearn],
             ] as const
           ).map(([name, on, set]) => (
             <button
@@ -199,7 +199,7 @@ function CalendarView() {
                   ? `${blockedWord}, אין רישום נוכחות`
                   : list.length
                     ? les.length
-                      ? `${t.label}, ולימוד נוסף ${lessonMin} דק׳`
+                      ? `${t.label}, וסדרים נוספים ${lessonMin} דק׳`
                       : t.label
                     : les.length
                       ? `לימוד בלבד, ${lessonMin} דק׳`
@@ -296,7 +296,7 @@ function CalendarView() {
               </li>
             ))}
             <li className="inline-flex items-center gap-1.5">
-              <BookOpen className="size-3.5 text-primary" aria-hidden="true" /> לימוד נוסף (יום עם
+              <BookOpen className="size-3.5 text-primary" aria-hidden="true" /> סדרים נוספים (יום עם
               לימוד בלבד: מסגרת מקווקווה)
             </li>
           </ul>

@@ -9,7 +9,7 @@ export const SHORTCUTS: Shortcut[] = [
   { keys: "g a", label: "רישום נוכחות", to: "/attendance" },
   { keys: "g h", label: "היומן שלי — רשימה", to: "/history" },
   { keys: "g c", label: "היומן שלי — לוח שנה", to: "/calendar" },
-  { keys: "g l", label: "לימוד נוסף", to: "/learning" },
+  { keys: "g l", label: "סדרים נוספים", to: "/learning" },
   { keys: "g s", label: "סיכום חודש", to: "/statistics" },
   { keys: "g m", label: "מלגה", to: "/stipend" },
   { keys: "g r", label: "דוחות", to: "/reports" },

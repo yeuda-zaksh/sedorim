@@ -468,7 +468,7 @@ function QuickApp() {
                 role="status"
                 className="mt-2 border-s-4 border-info bg-secondary/60 px-3 py-2 text-sm font-medium"
               >
-                {blockedMessage} אפשר לרשום לימוד נוסף, או לבחור תאריך אחר.
+                {blockedMessage} אפשר לרשום סדרים נוספים, או לבחור תאריך אחר.
               </p>
             )}
 

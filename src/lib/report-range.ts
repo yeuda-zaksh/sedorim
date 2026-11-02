@@ -126,12 +126,12 @@ export function describeContents(
   format: ReportFormat,
   sectionLabels: string[],
 ): string {
-  if (format === "xlsx") return "סדרים, לימוד נוסף וסיכום חודשי. הקובץ כולל תמיד את כל הסעיפים";
+  if (format === "xlsx") return "סדרים, סדרים נוספים וסיכום חודשי. הקובץ כולל תמיד את כל הסעיפים";
   switch (kind) {
     case "exec":
       return "סיכומי KPI ותרשימים בלבד";
     case "learn":
-      return "לימוד נוסף בלבד, כל המסגרות";
+      return "סדרים נוספים בלבד, כל המסגרות";
     default:
       return sectionLabels.length ? sectionLabels.join(", ") : "לא נבחרו סעיפים";
   }

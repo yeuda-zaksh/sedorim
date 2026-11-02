@@ -352,7 +352,7 @@ function LearningSection({ result }: { result: StipendBreakdown }) {
   const p = STIPEND_POLICY;
 
   return (
-    <PageSection title="לימוד נוסף">
+    <PageSection title="סדרים נוספים">
       <p className="mb-2 text-xs text-muted-foreground">
         הדקות המוצגות הן דקות אפקטיביות: לימוד בתענית דיבור נספר כפול, כאן כמו בכל שאר הסיכומים.
       </p>

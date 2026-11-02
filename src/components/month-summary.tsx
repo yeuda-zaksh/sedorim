@@ -97,7 +97,7 @@ export function MonthSummaryCard({
         {extra && (
           <>
             <div className="min-w-0">
-              <div className="eyebrow">לימוד נוסף</div>
+              <div className="eyebrow">סדרים נוספים</div>
               <div className="figure mt-0.5 text-2xl font-semibold" dir="ltr">
                 {fmtDur(extra.countedMin)}
               </div>

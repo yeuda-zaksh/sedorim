@@ -141,7 +141,7 @@ function StatisticsPage() {
         <PageSection title={`החודש הנבחר · ${monthLabel}`} aside="משתנה לפי בורר החודש">
           {noData ? (
             <Notice tone="info" title={`אין עדיין נתונים ל${monthLabel}`}>
-              לא נרשמו סדרים או לימוד נוסף בחודש זה, ולכן אין מה לסכם. רשום סדר או לימוד, או עבור
+              לא נרשמו סדרים או סדרים נוספים בחודש זה, ולכן אין מה לסכם. רשום סדר או לימוד, או עבור
               לחודש אחר.
             </Notice>
           ) : (
@@ -158,7 +158,7 @@ function StatisticsPage() {
                   </div>
                 ) : (
                   <Notice tone="info" title={`אין רישומי סדר ב${monthLabel}`}>
-                    יש רק לימוד נוסף. ציון הנוכחות מחושב מרישומי סדר, ולכן אין לו ערך לחודש זה.
+                    יש רק סדרים נוספים. ציון הנוכחות מחושב מרישומי סדר, ולכן אין לו ערך לחודש זה.
                   </Notice>
                 )}
               </div>
@@ -214,7 +214,7 @@ function StatisticsPage() {
                     </>
                   )}
                   <LedgerRow
-                    label="לימוד נוסף מזכה"
+                    label="סדרים נוספים מזכה"
                     note={
                       learnRawMin !== learnMin
                         ? `${learnRawMin} דק׳ בפועל · תענית דיבור נספרת כפול`
@@ -482,7 +482,7 @@ function Charts({ entries, lessons, year: y, monthIdx: m, monthLabel, target }: 
               note={best?.hebLabel || "אין נתונים"}
             />
             <Figure
-              label="לימוד נוסף, כל התקופה"
+              label="סדרים נוספים, כל התקופה"
               value={totalLearnHours}
               unit="שעות"
               note="מאז ההתחלה"

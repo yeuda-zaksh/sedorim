@@ -180,7 +180,7 @@ function writeKpis(pdf: RtlPdf, s: MonthlySummary, learn: LearningTotals, score:
   ]);
   pdf.note(
     `${s.entries} רישומי סדר · יציאה מוקדמת ${s.earlyDepCount} · ` +
-      `חסר נטו ${fmtHours(s.netMissing)} · לימוד נוסף ${fmtHours(learn.effective)}`,
+      `חסר נטו ${fmtHours(s.netMissing)} · סדרים נוספים ${fmtHours(learn.effective)}`,
   );
 }
 
@@ -241,7 +241,7 @@ function writeMonthlyBreakdown(
       { header: "בונוס (דק׳)", width: 1 },
       { header: "אוהבי ה׳", width: 1 },
       ...(shas ? [{ header: "חבורת ש״ס", width: 1 }] : []),
-      { header: "לימוד נוסף (דק׳)", width: 1.15 },
+      { header: "סדרים נוספים (דק׳)", width: 1.15 },
       { header: "ציון", width: 0.8 },
     ],
     rows,
@@ -368,7 +368,7 @@ function writeOhevei(pdf: RtlPdf, entries: SederEntry[]) {
 }
 
 function writeLearning(pdf: RtlPdf, lessons: LearningEntry[], learn: LearningTotals) {
-  pdf.section("לימוד נוסף");
+  pdf.section("סדרים נוספים");
   pdf.facts([
     { label: "סה״כ דקות שנרשמו", value: `${learn.total} (${fmtHours(learn.total)})` },
     {
@@ -524,7 +524,7 @@ export async function exportMonthClosingsPdf(opts: {
           : []),
         { label: "רישומי סדר", value: c.seder.entries },
       ]);
-      pdf.section("לימוד נוסף בחודש");
+      pdf.section("סדרים נוספים בחודש");
       pdf.facts([
         {
           label: "כולל ערב",
@@ -694,7 +694,7 @@ export async function exportXlsxWorkbook(opts: {
       { wch: 12 },
       { wch: 24 },
     ];
-    XLSX.utils.book_append_sheet(wb, wsLrn, "לימוד נוסף");
+    XLSX.utils.book_append_sheet(wb, wsLrn, "סדרים נוספים");
 
     const monthRows = [...groupByMonth(entries).entries()].map(([monthKey, list]) => {
       const s = summarizeEntries(list);
@@ -714,7 +714,7 @@ export async function exportXlsxWorkbook(opts: {
         "חסר נטו": s.netMissing,
         "אוהבי ה׳": s.oheveiCount,
         ...(shas ? { "חבורת ש״ס": s.shasCount } : {}),
-        "לימוד נוסף": learn,
+        "סדרים נוספים": learn,
         ציון: scoreEntries(list),
       };
     });

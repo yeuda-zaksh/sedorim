@@ -78,6 +78,6 @@ describe("describeContents", () => {
     expect(describeContents("custom", "xlsx", [])).toMatch(/כל הסעיפים/);
     expect(describeContents("custom", "pdf", ["א", "ב"])).toBe("א, ב");
     expect(describeContents("custom", "pdf", [])).toBe("לא נבחרו סעיפים");
-    expect(describeContents("learn", "pdf", ["x"])).toMatch(/לימוד נוסף/);
+    expect(describeContents("learn", "pdf", ["x"])).toMatch(/סדרים נוספים/);
   });
 });

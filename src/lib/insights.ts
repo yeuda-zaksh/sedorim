@@ -362,7 +362,7 @@ export function generateInsights(
       id: "learn-good",
       tone: "success",
       category: "trend",
-      title: `${(learnMinThisMonth / 60).toFixed(1)} שעות לימוד נוסף החודש`,
+      title: `${(learnMinThisMonth / 60).toFixed(1)} שעות סדרים נוספים החודש`,
       detail: "מעבר לסדרים הקבועים.",
     });
   } else if (learnMinThisMonth < 60 && lessons.length > 0) {
@@ -370,7 +370,7 @@ export function generateInsights(
       id: "learn-low",
       tone: "info",
       category: "recommendation",
-      title: "מעט שעות לימוד נוסף החודש",
+      title: "מעט שעות סדרים נוספים החודש",
       detail: "הוסף רישום קצר השבוע כדי לשמור על קצב.",
     });
   }

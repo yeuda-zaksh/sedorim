@@ -106,7 +106,7 @@ function Dashboard() {
       <div className="stack-gap flex flex-col">
         {blockedReason && (
           <Notice tone="info" title={`היום ${blockedReason} — אין רישום נוכחות`}>
-            זה אינו יום לימוד רגיל. לימוד נוסף אפשר לרשום גם היום.
+            זה אינו יום לימוד רגיל. סדרים נוספים אפשר לרשום גם היום.
           </Notice>
         )}
 
@@ -120,7 +120,7 @@ function Dashboard() {
               <span className="inline-flex items-center gap-3 text-sm">
                 <StatusMark tone="excused">בין הזמנים</StatusMark>
                 <Link to="/learning" className="text-primary hover:underline">
-                  למסגרת ״ישיבת בין הזמנים״ בלימוד נוסף
+                  למסגרת ״ישיבת בין הזמנים״ בסדרים נוספים
                 </Link>
               </span>
             )}
@@ -207,7 +207,7 @@ function Dashboard() {
           )}
           <p className="mt-3 flex flex-wrap items-baseline justify-between gap-2 text-sm text-muted-foreground">
             <span>
-              לימוד נוסף החודש (זמן בפועל):{" "}
+              סדרים נוספים החודש (זמן בפועל):{" "}
               <b className="figure text-foreground">{fmtDur(learningTotalMin)}</b>
             </span>
             <Link to="/learning" className="text-primary hover:underline">

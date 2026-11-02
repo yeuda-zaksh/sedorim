@@ -7,7 +7,7 @@
 //
 // It guards *new* attendance. Records that already sit on such a day (entered
 // before the rule, imported, restored from a backup) stay where they are and
-// stay editable; see `upsert` in kollel-store.ts. Extra learning (לימוד נוסף)
+// stay editable; see `upsert` in kollel-store.ts. Extra learning (סדרים נוספים)
 // is a separate record type and is not covered.
 import { isErevYomTov, isLearningDay, isYomTov } from "./hebrew-calendar";
 import { parseISODate } from "./quick-day";

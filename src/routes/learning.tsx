@@ -34,7 +34,7 @@ import { toast } from "sonner";
 import { CONFLICT_SAVE_TEXT } from "@/lib/save-conflicts";
 
 export const Route = createFileRoute("/learning")({
-  head: () => ({ meta: [{ title: "לימוד נוסף — המעקב שלי" }] }),
+  head: () => ({ meta: [{ title: "סדרים נוספים — המעקב שלי" }] }),
   component: LearningPage,
 });
 
@@ -560,7 +560,7 @@ function LearningPage() {
   }, [active]);
 
   return (
-    <AppShell title="לימוד נוסף" subtitle="מסגרות לימוד מחוץ לסדרים">
+    <AppShell title="סדרים נוספים" subtitle="מסגרות לימוד מחוץ לסדרים">
       <div className="stack-gap">
         <div
           role="group"

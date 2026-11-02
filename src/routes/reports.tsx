@@ -34,7 +34,7 @@ const SECTION_LABELS: Record<keyof ReportSections, string> = {
   yearlyBreakdown: "סיכום חודשי",
   monthlyTable: "פירוט סדרים",
   excusedSummary: "מוצדקים",
-  learning: "לימוד נוסף",
+  learning: "סדרים נוספים",
   oheveiList: "רשימת אוהבי ה׳",
 };
 
@@ -46,7 +46,7 @@ const KINDS: {
   { key: "monthly", title: "דוח חודשי", desc: (m) => `סיכום מלא של ${m}` },
   { key: "yearly", title: "דוח שנתי", desc: (_, y) => `סקירה שנתית עם מגמות, ${y}` },
   { key: "exec", title: "תקציר", desc: () => "מדדים ותרשימים בלבד, לכל התקופה" },
-  { key: "learn", title: "דוח לימוד נוסף", desc: () => "כל המסגרות והשעות, לכל התקופה" },
+  { key: "learn", title: "דוח סדרים נוספים", desc: () => "כל המסגרות והשעות, לכל התקופה" },
   { key: "xlsx", title: "ייצוא לאקסל", desc: () => "סדרים, לימוד, סיכום חודשי: כל הנתונים" },
   { key: "custom", title: "דוח מותאם אישית", desc: () => "בחירת טווח, פורמט וסעיפים" },
 ];
@@ -111,7 +111,7 @@ function ReportsPage() {
         });
       case "learn":
         return exportPdfReport({
-          title: "דוח לימוד נוסף",
+          title: "דוח סדרים נוספים",
           entries,
           lessons,
           sections: {

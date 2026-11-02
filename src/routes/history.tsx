@@ -206,7 +206,7 @@ function HistoryPage() {
         />
 
         <PageSection
-          title={`${isSeder ? "נוכחות" : "לימוד נוסף"} · ${monthKeyLabel(month)}`}
+          title={`${isSeder ? "נוכחות" : "סדרים נוספים"} · ${monthKeyLabel(month)}`}
           aside={
             <span className="flex flex-wrap items-baseline gap-x-4 gap-y-1" aria-live="polite">
               {!isSeder && (
@@ -344,7 +344,7 @@ function Controls({
             aria-pressed={!isSeder}
             className={tab(!isSeder)}
           >
-            לימוד נוסף <span className="figure">({lessons})</span>
+            סדרים נוספים <span className="figure">({lessons})</span>
           </button>
         </div>
         <div className="relative mb-1.5 min-w-[160px] flex-1">

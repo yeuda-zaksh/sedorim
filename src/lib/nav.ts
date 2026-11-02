@@ -37,9 +37,9 @@ export const SECTIONS: NavSection[] = [
   },
   {
     id: "learning",
-    label: "לימוד נוסף",
+    label: "סדרים נוספים",
     to: "/learning",
-    tabs: [{ to: "/learning", label: "לימוד נוסף" }],
+    tabs: [{ to: "/learning", label: "סדרים נוספים" }],
   },
   {
     id: "month",
