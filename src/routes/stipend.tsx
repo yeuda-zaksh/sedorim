@@ -223,8 +223,8 @@ function ApprovalToggle({
         </div>
         <p className="mt-0.5 text-xs text-muted-foreground">
           {checked
-            ? "ההגבלות שתלויות באישור מיוחד מראש הכולל אינן חלות על חודש זה: דקות מוצדקות אינן מורידות מהמלגה, ללא תקרה."
-            : "סמן אם ראש הכולל אישר לך מראש. הסימון נשמר לחודש זה בלבד, ומבטל את התקרה על הדקות המוצדקות."}
+            ? "ההגבלות שתלויות באישור מיוחד מראש הכולל אינן חלות על חודש זה: דקות באונס אינן מורידות מהמלגה, ללא תקרה."
+            : "סמן אם ראש הכולל אישר לך מראש. הסימון נשמר לחודש זה בלבד, ומבטל את התקרה על הדקות הבאונס."}
         </p>
       </div>
     </label>
@@ -281,21 +281,21 @@ function MissingMinutesSection({ result }: { result: StipendBreakdown }) {
     <PageSection title="הדקות החסרות">
       <p className="mb-2 text-xs text-muted-foreground">
         {waived ? (
-          "יש אישור מראש הכולל לחודש זה: דקות מוצדקות אינן מורידות מהמלגה, ללא תקרה."
+          "יש אישור מראש הכולל לחודש זה: דקות באונס אינן מורידות מהמלגה, ללא תקרה."
         ) : (
           <>
-            דקות מוצדקות אינן מורידות מהמלגה, עד <Num>{scaled.excusedFreeMin}</Num> דק׳. מעבר לכך,
+            דקות באונס אינן מורידות מהמלגה, עד <Num>{scaled.excusedFreeMin}</Num> דק׳. מעבר לכך,
             ובלי אישור מראש הכולל, העודף נחשב כדקות רגילות.
           </>
         )}
       </p>
 
       <div className="ledger">
-        <LedgerRow label="סה״כ נשמט" note="כולל מוצדקות">
+        <LedgerRow label="סה״כ נשמט" note="כולל באונס">
           {missing.total} דק׳
         </LedgerRow>
         <LedgerRow
-          label="מתוכן מוצדקות"
+          label="מתוכן באונס"
           note={
             waived
               ? `${missing.excusedWaived} דק׳ מעל התקרה: לא נספרו, יש אישור`
@@ -306,10 +306,10 @@ function MissingMinutesSection({ result }: { result: StipendBreakdown }) {
         >
           {missing.excused} דק׳
         </LedgerRow>
-        <LedgerRow label="חסר נטו" note="לא מוצדק, אחרי בונוס">
+        <LedgerRow label="חסר נטו" note="לא באונס, אחרי בונוס">
           {missing.net} דק׳
         </LedgerRow>
-        <LedgerRow label="נכנס לחישוב" note="חסר נטו + מוצדק מעל התקרה" strong>
+        <LedgerRow label="נכנס לחישוב" note="חסר נטו + באונס מעל התקרה" strong>
           {missing.chargeable} דק׳
         </LedgerRow>
       </div>

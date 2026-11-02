@@ -168,7 +168,7 @@ function writeKpis(pdf: RtlPdf, s: MonthlySummary, learn: LearningTotals, score:
   pdf.kpis([
     { label: "ציון נוכחות (מתוך 100)", value: score },
     { label: "סה״כ דקות חסרות", value: s.totalMissing },
-    { label: "מתוכן מוצדקות (דק׳)", value: s.excused },
+    { label: "מתוכן באונס (דק׳)", value: s.excused },
     { label: "חסר נטו (דק׳)", value: s.netMissing },
     { label: "דקות בונוס", value: s.bonus },
     { label: "מספר איחורים", value: s.lateCount },
@@ -187,8 +187,8 @@ function writeKpis(pdf: RtlPdf, s: MonthlySummary, learn: LearningTotals, score:
 function writeBars(pdf: RtlPdf, s: MonthlySummary) {
   pdf.section("פילוח הדקות");
   pdf.bars([
-    { label: "חסר שאינו מוצדק", value: s.nonExcused, color: BAR_COLORS.missing },
-    { label: "חסר מוצדק", value: s.excused, color: BAR_COLORS.excused },
+    { label: "חסר שאינו באונס", value: s.nonExcused, color: BAR_COLORS.missing },
+    { label: "חסר באונס", value: s.excused, color: BAR_COLORS.excused },
     { label: "בונוס הגעה מוקדמת", value: s.bonus, color: BAR_COLORS.bonus },
   ]);
   pdf.note("הבונוס מקטין את החסר נטו עד לגובה הסף שהוגדר בהגדרות.");
@@ -278,7 +278,7 @@ function writeSederDetail(pdf: RtlPdf, entries: SederEntry[]) {
       { header: "יציאה", width: 0.9 },
       { header: "חסר", width: 0.75 },
       { header: "בונוס", width: 0.75 },
-      { header: "מוצדק", width: 0.8 },
+      { header: "באונס", width: 0.8 },
       { header: "נטו", width: 0.75 },
       { header: "הערה", width: 1.9, align: "right" },
     ],
@@ -316,16 +316,16 @@ function writeSederDetail(pdf: RtlPdf, entries: SederEntry[]) {
 }
 
 function writeExcused(pdf: RtlPdf, entries: SederEntry[], excusedTotal: number) {
-  pdf.section("היעדרויות מוצדקות");
+  pdf.section("היעדרויות באונס");
   const rows = entries.filter((e) => e.excusedAll || e.excusedMinutes > 0);
   const shown = rows.slice(0, ROW_CAPS.excused);
-  pdf.paragraph(`סה״כ דקות מוצדקות בטווח: ${excusedTotal} (${fmtHours(excusedTotal)}).`);
+  pdf.paragraph(`סה״כ דקות באונס בטווח: ${excusedTotal} (${fmtHours(excusedTotal)}).`);
   pdf.table({
     columns: [
       { header: "תאריך", width: 1.2, align: "right" },
       { header: "סדר", width: 0.55 },
       { header: "היקף ההצדקה", width: 1.2 },
-      { header: "דקות מוצדקות", width: 1 },
+      { header: "דקות באונס", width: 1 },
       { header: "סיבה", width: 3, align: "right" },
     ],
     rows: shown.map((e) => [
@@ -335,7 +335,7 @@ function writeExcused(pdf: RtlPdf, entries: SederEntry[], excusedTotal: number) 
       calcSeder(e).excusedMin,
       e.excusedReason || "—",
     ]),
-    emptyText: "לא נרשמו היעדרויות מוצדקות בטווח",
+    emptyText: "לא נרשמו היעדרויות באונס בטווח",
   });
   if (rows.length > shown.length) pdf.note(`מוצגים ${shown.length} מתוך ${rows.length} רישומים.`);
 }
@@ -513,7 +513,7 @@ export async function exportMonthClosingsPdf(opts: {
       );
       pdf.kpis([
         { label: "סה״כ דקות חסרות", value: c.seder.totalMissing },
-        { label: "מתוכן מוצדקות (דק׳)", value: c.seder.excused },
+        { label: "מתוכן באונס (דק׳)", value: c.seder.excused },
         { label: "חסר נטו (דק׳)", value: c.seder.netMissing },
         { label: "דקות בונוס", value: c.seder.bonus },
         { label: "מספר איחורים", value: c.seder.lateCount },
@@ -578,7 +578,7 @@ export async function exportMonthClosingsPdf(opts: {
           { header: "חודש עברי", width: 1.7, align: "right" },
           { header: "רישומים", width: 0.9 },
           { header: "סה״כ דק׳", width: 1 },
-          { header: "מוצדקות", width: 1 },
+          { header: "באונס", width: 1 },
           { header: "בונוס", width: 0.85 },
           { header: "חסר נטו", width: 0.95 },
           { header: "אוהבי ה׳", width: 0.95 },
@@ -641,7 +641,7 @@ export async function exportXlsxWorkbook(opts: {
         היעדרות: e.absent ? "כן" : "",
         "חסר (דק׳)": c.missingMin,
         בונוס: c.bonusMin,
-        מוצדק: c.excusedMin,
+        באונס: c.excusedMin,
         "חסר נטו": c.netMissingMin,
         "אוהבי ה׳": c.isOhevei ? "כן" : "",
         ...(shas ? { "חבורת ש״ס": c.isShasArrival ? "כן" : "" } : {}),
@@ -709,7 +709,7 @@ export async function exportXlsxWorkbook(opts: {
         היעדרות: s.absenceCount,
         "יציאה מוקדמת": s.earlyDepCount,
         חסר: s.totalMissing,
-        מוצדק: s.excused,
+        באונס: s.excused,
         בונוס: s.bonus,
         "חסר נטו": s.netMissing,
         "אוהבי ה׳": s.oheveiCount,

@@ -33,7 +33,7 @@ const SECTION_LABELS: Record<keyof ReportSections, string> = {
   charts: "תרשימי פילוח",
   yearlyBreakdown: "סיכום חודשי",
   monthlyTable: "פירוט סדרים",
-  excusedSummary: "מוצדקים",
+  excusedSummary: "באונסים",
   learning: "סדרים נוספים",
   oheveiList: "רשימת אוהבי ה׳",
 };

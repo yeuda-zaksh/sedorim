@@ -443,9 +443,9 @@ function Controls({
                 onChange={(e) => setView({ excused: e.target.value as ExcusedFilter })}
                 className="field-input"
               >
-                <option value="all">מוצדק ולא מוצדק</option>
-                <option value="excused">מוצדק בלבד</option>
-                <option value="non-excused">לא מוצדק בלבד</option>
+                <option value="all">באונס ולא באונס</option>
+                <option value="excused">באונס בלבד</option>
+                <option value="non-excused">לא באונס בלבד</option>
               </select>
             </>
           ) : (
@@ -678,9 +678,9 @@ function AttendanceList({
 /** The detail that stays folded until asked for. */
 function extraDetails(e: SederEntry, c: SederCalc): string[] {
   const out: string[] = [sederStatusWords(e, c).join(" · ")];
-  out.push(`חסר נטו ${c.netMissingMin} דק׳ (גולמי ${c.missingMin}, לא מוצדק ${c.nonExcusedMin})`);
+  out.push(`חסר נטו ${c.netMissingMin} דק׳ (גולמי ${c.missingMin}, לא באונס ${c.nonExcusedMin})`);
   if (c.excusedMin > 0)
-    out.push(`מוצדק ${c.excusedMin} דק׳${e.excusedReason ? ` — ${e.excusedReason}` : ""}`);
+    out.push(`באונס ${c.excusedMin} דק׳${e.excusedReason ? ` — ${e.excusedReason}` : ""}`);
   if (c.bonusMin > 0) out.push(`בונוס הגעה מוקדמת ${c.bonusMin} דק׳`);
   if (e.manualAdjustMin)
     out.push(`התאמה ידנית ${e.manualAdjustMin > 0 ? "+" : ""}${e.manualAdjustMin} דק׳`);
@@ -780,7 +780,7 @@ function MonthClosingSection({
       <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4 lg:grid-cols-7">
         <Figure label="חסר נטו" value={seder.netMissing} unit="דק׳" />
         <Figure label="סה״כ חסר" value={seder.totalMissing} unit="דק׳" />
-        <Figure label="מוצדק" value={seder.excused} unit="דק׳" />
+        <Figure label="באונס" value={seder.excused} unit="דק׳" />
         <Figure label="איחורים" value={seder.lateCount} />
         <Figure label="חיסורים" value={seder.absenceCount} />
         <Figure label="אוהבי ה׳" value={seder.oheveiCount} />

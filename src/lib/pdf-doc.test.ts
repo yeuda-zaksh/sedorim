@@ -140,8 +140,8 @@ describe("RtlPdf", () => {
   it("draws bars, including a zero-length one", async () => {
     const pdf = await RtlPdf.create(BASE);
     pdf.bars([
-      { label: "חסר שאינו מוצדק", value: 120, color: "#D64B36" },
-      { label: "חסר מוצדק", value: 0, color: "#2F6FD0" },
+      { label: "חסר שאינו באונס", value: 120, color: "#D64B36" },
+      { label: "חסר באונס", value: 0, color: "#2F6FD0" },
     ]);
     expect(pdf.pageCount()).toBe(1);
   });

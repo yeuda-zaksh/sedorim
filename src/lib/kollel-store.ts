@@ -663,7 +663,7 @@ export function validateSeder(e: SederEntry): { ok: true } | { ok: false; error:
     if (a !== null && d !== null && d < a) return { ok: false, error: "שעת יציאה לפני שעת הגעה" };
   }
   if (e.excusedMinutes < 0 || e.excusedMinutes > 24 * 60)
-    return { ok: false, error: "מספר דקות מוצדק לא תקין" };
+    return { ok: false, error: "מספר דקות באונס לא תקין" };
   if (Math.abs(e.manualAdjustMin) > 24 * 60) return { ok: false, error: "התאמה ידנית גדולה מדי" };
   if (e.note && e.note.length > 500) return { ok: false, error: "הערה ארוכה מדי" };
   return { ok: true };

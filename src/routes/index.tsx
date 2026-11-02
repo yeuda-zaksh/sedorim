@@ -192,7 +192,7 @@ function Dashboard() {
               <MonthFigure
                 label="חסר נטו"
                 value={fmtDur(summary.netMissing)}
-                note="אחרי מוצדק ובונוס"
+                note="אחרי באונס ובונוס"
               />
               <MonthFigure label="איחורים" value={summary.lateCount} />
               <MonthFigure label="היעדרויות" value={summary.absenceCount} />

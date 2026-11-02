@@ -169,7 +169,7 @@ export function hoursState(e: SederEntry): HoursState {
 /** The state of a seder record in words (never colour alone). */
 export function sederStatusWords(e: SederEntry, c: SederCalc): string[] {
   const h = hoursState(e);
-  if (h === "absent") return c.excusedMin > 0 ? ["היעדרות", "מוצדק"] : ["היעדרות"];
+  if (h === "absent") return c.excusedMin > 0 ? ["היעדרות", "באונס"] : ["היעדרות"];
   const out: string[] = [];
   if (h === "no-hours") out.push("חסר פירוט שעות");
   else if (h === "no-arrival") out.push("חסרה שעת הגעה");
@@ -177,7 +177,7 @@ export function sederStatusWords(e: SederEntry, c: SederCalc): string[] {
   if (c.isEarlyDeparture) out.push("יציאה מוקדמת");
   if (h === "ok" && !c.isLate && !c.isEarlyDeparture) out.push("נוכח במלואו");
   if (c.isOhevei) out.push("אוהבי ה׳");
-  if (c.excusedMin > 0) out.push("מוצדק");
+  if (c.excusedMin > 0) out.push("באונס");
   return out;
 }
 
@@ -307,7 +307,7 @@ export function activeFilterChips(v: JournalView): FilterChip[] {
     if (v.excused !== "all")
       out.push({
         key: "excused",
-        label: v.excused === "excused" ? "מוצדק בלבד" : "לא מוצדק בלבד",
+        label: v.excused === "excused" ? "באונס בלבד" : "לא באונס בלבד",
         clear: { excused: "all" },
       });
   } else if (v.framework !== "all") {

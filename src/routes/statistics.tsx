@@ -171,7 +171,7 @@ function StatisticsPage() {
                         label="חסר נטו"
                         note={
                           summary.excused > 0
-                            ? `בנוסף ${summary.excused} דק׳ מוצדקות שאינן נכללות`
+                            ? `בנוסף ${summary.excused} דק׳ באונס שאינן נכללות`
                             : "אחרי הפחתת הבונוס"
                         }
                       >

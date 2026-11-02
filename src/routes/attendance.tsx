@@ -298,7 +298,7 @@ function SederCard({
 
   const toggleExcuse = () => {
     if (excuseOpen) {
-      // Turning "מוצדק" off clears what it held — that is what off means.
+      // Turning "באונס" off clears what it held — that is what off means.
       setForm({ ...form, excusedAll: false, excusedMinutes: 0, excusedReason: "" });
     }
     setExcuseOpen(!excuseOpen);
@@ -384,7 +384,7 @@ function SederCard({
         <div className="ledger">
           <LedgerRow label="חסר">{fmtDur(c.missingMin)}</LedgerRow>
           <LedgerRow label="בונוס">{fmtDur(c.bonusMin)}</LedgerRow>
-          <LedgerRow label="מוצדק">{fmtDur(c.excusedMin)}</LedgerRow>
+          <LedgerRow label="באונס">{fmtDur(c.excusedMin)}</LedgerRow>
           <LedgerRow label="נטו" strong>
             {fmtDur(c.netMissingMin)}
           </LedgerRow>
@@ -499,7 +499,7 @@ function SederCard({
             tone="bg-status-excused/15 border-status-excused text-status-excused-fg"
             icon={FileText}
           >
-            מוצדק
+            באונס
           </ToggleButton>
           <ToggleButton
             pressed={form.ohevei}
@@ -514,15 +514,15 @@ function SederCard({
 
         {excuseOpen && (
           <fieldset className="rounded-md border border-border p-3">
-            <legend className="px-1 text-sm text-muted-foreground">פרטי המוצדק</legend>
-            <div className="flex gap-2 mb-3" role="group" aria-label="היקף המוצדק">
+            <legend className="px-1 text-sm text-muted-foreground">פרטי הבאונס</legend>
+            <div className="flex gap-2 mb-3" role="group" aria-label="היקף הבאונס">
               <button
                 type="button"
                 aria-pressed={form.excusedAll}
                 onClick={() => setForm({ ...form, excusedAll: true })}
                 className={`pressable rounded-md border-2 px-3 py-1.5 text-sm font-medium ${form.excusedAll ? "border-status-excused bg-status-excused/15 text-status-excused-fg" : "border-border"}`}
               >
-                כל החסר מוצדק
+                כל החסר באונס
               </button>
               <button
                 type="button"
@@ -535,7 +535,7 @@ function SederCard({
             </div>
             <div className="grid grid-cols-2 gap-3">
               {!form.excusedAll && (
-                <StackedField label="דקות מוצדקות (חלקי)">
+                <StackedField label="דקות באונס (חלקי)">
                   <MinutesInput
                     value={form.excusedMinutes}
                     min={0}
@@ -599,7 +599,7 @@ function SederCard({
           <div className="ledger">
             <LedgerRow label="חסר">{fmtDur(calc.missingMin)}</LedgerRow>
             <LedgerRow label="בונוס">{fmtDur(calc.bonusMin)}</LedgerRow>
-            <LedgerRow label="מוצדק">{fmtDur(calc.excusedMin)}</LedgerRow>
+            <LedgerRow label="באונס">{fmtDur(calc.excusedMin)}</LedgerRow>
             <LedgerRow label="נטו" strong>
               {fmtDur(calc.netMissingMin)}
             </LedgerRow>

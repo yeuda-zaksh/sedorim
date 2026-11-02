@@ -32,8 +32,8 @@ const SHAS_FIELD: Field = { key: "shasCount", label: "חבורת ש״ס" };
 
 const MINUTES: Field[] = [
   { key: "totalMissing", label: "חסר סה״כ" },
-  { key: "excused", label: "מוצדק" },
-  { key: "nonExcused", label: "לא מוצדק" },
+  { key: "excused", label: "באונס" },
+  { key: "nonExcused", label: "לא באונס" },
   { key: "bonus", label: "בונוס" },
 ];
 
@@ -149,7 +149,7 @@ export function MonthSummaryCard({
               {fmtDur(summary[f.key])}
             </LedgerRow>
           ))}
-          <LedgerRow label="חסר נטו" note="אחרי מוצדק ובונוס" strong>
+          <LedgerRow label="חסר נטו" note="אחרי באונס ובונוס" strong>
             {fmtDur(summary.netMissing)}
           </LedgerRow>
         </div>

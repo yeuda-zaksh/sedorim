@@ -57,7 +57,7 @@ export function statusWords(e: SederEntry, c: SederCalc): string[] {
   if (!e.departure) out.push("יציאה טרם נרשמה");
   if (!c.isLate && !c.isEarlyDeparture && e.arrival && e.departure) out.push("נוכח במלואו");
   if (c.isOhevei) out.push("אוהבי ה׳");
-  if (c.excusedMin > 0) out.push("מוצדק");
+  if (c.excusedMin > 0) out.push("באונס");
   return out;
 }
 

@@ -297,12 +297,12 @@ function QuickApp() {
         }
         toast.success(
           choice.kind === "all"
-            ? `כל החוסר ב${sederLabel(activeSeder)} סומן כמוצדק`
-            : `${choice.minutes} דק׳ ב${sederLabel(activeSeder)} סומנו כמוצדקות`,
+            ? `כל החוסר ב${sederLabel(activeSeder)} סומן כבאונס`
+            : `${choice.minutes} דק׳ ב${sederLabel(activeSeder)} סומנו כבאונס`,
         );
         setDialog(null);
       } catch (e) {
-        logProblem("סימון מוצדק מהחלון המהיר", e);
+        logProblem("סימון באונס מהחלון המהיר", e);
         toast.error(saveErrorText(e));
       }
     });
@@ -323,7 +323,7 @@ function QuickApp() {
           toast.warning(CONFLICT_SAVE_TEXT);
           return;
         }
-        toast.success(`נרשמה היעדרות ב${sederLabel(target)}${excused ? " (מוצדקת)" : ""}`);
+        toast.success(`נרשמה היעדרות ב${sederLabel(target)}${excused ? " (באונסת)" : ""}`);
         setDialog(null);
       } catch (e) {
         logProblem("רישום היעדרות מהחלון המהיר", e);
@@ -635,7 +635,7 @@ function QuickApp() {
                       aria-hidden="true"
                     />
                     <span className="min-w-0">
-                      <span className="block text-sm font-semibold">מוצדק</span>
+                      <span className="block text-sm font-semibold">באונס</span>
                       <span className="block text-xs text-muted-foreground">איחור מאושר</span>
                     </span>
                   </button>
@@ -786,7 +786,7 @@ function DaySummary({
             )}
             {c.excusedMin > 0 && (
               <span className="rounded-sm bg-status-excused/15 px-1.5 py-0.5 text-xs text-status-excused-fg">
-                מוצדק {c.excusedMin}
+                באונס {c.excusedMin}
               </span>
             )}
             <span
@@ -853,13 +853,13 @@ function ExcusedDialog({
       <DialogContent dir="rtl" className="max-w-sm">
         <DialogHeader>
           <DialogTitle>
-            מוצדק — {sederLabel(seder)} ({dayFull})
+            באונס — {sederLabel(seder)} ({dayFull})
           </DialogTitle>
         </DialogHeader>
         <p className="text-xs text-muted-foreground">
           {missingMin > 0
             ? `כרגע חסרות ${missingMin} דק׳ ב${sederLabel(seder)}.`
-            : `אין כרגע דקות חסרות ב${sederLabel(seder)} — סימון מוצדק יחול על חוסר שיירשם.`}
+            : `אין כרגע דקות חסרות ב${sederLabel(seder)} — סימון באונס יחול על חוסר שיירשם.`}
         </p>
         {alsoRecordsArrival && (
           <p className="text-xs text-warning-fg">
@@ -869,13 +869,13 @@ function ExcusedDialog({
 
         <div className="space-y-2">
           <ChoiceRow
-            label="הכל מוצדק"
+            label="הכל באונס"
             hint="כל החוסר בסדר הזה"
             selected={mode === "all"}
             onSelect={() => setMode("all")}
           />
           <ChoiceRow
-            label="רק חלק מוצדק"
+            label="רק חלק באונס"
             hint="בחר מספר דקות"
             selected={mode === "partial"}
             onSelect={() => setMode("partial")}
@@ -892,7 +892,7 @@ function ExcusedDialog({
                 className="field-input w-24 tabular-nums"
               />
               <span className="text-xs text-muted-foreground">
-                דקות מוצדקות{missingMin > 0 ? ` מתוך ${missingMin}` : ""}
+                דקות באונס{missingMin > 0 ? ` מתוך ${missingMin}` : ""}
               </span>
             </div>
           )}
@@ -982,21 +982,21 @@ function AbsenceDialog({
         </div>
 
         <div className="space-y-2">
-          <div className="text-xs text-muted-foreground">האם ההיעדרות מוצדקת</div>
+          <div className="text-xs text-muted-foreground">האם ההיעדרות באונסת</div>
           <ChoiceRow
-            label="לא מוצדקת"
+            label="לא באונסת"
             hint={`כל ${length} הדקות ייחשבו כחוסר`}
             selected={mode === "none"}
             onSelect={() => setMode("none")}
           />
           <ChoiceRow
-            label="מוצדקת — הכל"
+            label="באונסת — הכל"
             hint="ההיעדרות כולה מאושרת"
             selected={mode === "all"}
             onSelect={() => setMode("all")}
           />
           <ChoiceRow
-            label="מוצדקת — חלק"
+            label="באונסת — חלק"
             hint="בחר מספר דקות"
             selected={mode === "partial"}
             onSelect={() => setMode("partial")}
@@ -1012,7 +1012,7 @@ function AbsenceDialog({
                 onChange={(e) => setMinutes(Math.max(1, Math.min(1440, +e.target.value || 1)))}
                 className="field-input w-24 tabular-nums"
               />
-              <span className="text-xs text-muted-foreground">דקות מוצדקות מתוך {length}</span>
+              <span className="text-xs text-muted-foreground">דקות באונס מתוך {length}</span>
             </div>
           )}
         </div>
@@ -1169,8 +1169,8 @@ function MonthStatsDialog({
 
   const rows: { label: string; value: number | string; hint?: string }[] = [
     { label: "סה״כ דקות חסרות", value: s.totalMissing },
-    { label: "מתוכן מוצדקות", value: s.excused },
-    { label: "חסר נטו", value: s.netMissing, hint: "אחרי מוצדק ובונוס" },
+    { label: "מתוכן באונס", value: s.excused },
+    { label: "חסר נטו", value: s.netMissing, hint: "אחרי באונס ובונוס" },
     { label: "מספר איחורים", value: s.lateCount },
     { label: "מספר חיסורים", value: s.absenceCount },
     ...(s.oheveiCount > 0 ? [{ label: "סדרי אוהבי ה׳", value: s.oheveiCount }] : []),

@@ -262,7 +262,7 @@ function SederView({ entry }: { entry: SederEntry }) {
           </li>
           {c.excusedMin > 0 && (
             <li>
-              מתוכן מוצדק: <b className="tabular-nums text-foreground">{c.excusedMin}</b> דק׳
+              מתוכן באונס: <b className="tabular-nums text-foreground">{c.excusedMin}</b> דק׳
               {entry.excusedReason && ` — ${entry.excusedReason}`}
             </li>
           )}
@@ -412,10 +412,10 @@ function SederForm({
       </div>
       {!absent && <Toggle label="אוהבי ה׳" on={ohevei} onChange={setOhevei} />}
 
-      <Toggle label="כל החסר מוצדק" on={excusedAll} onChange={setExcusedAll} />
+      <Toggle label="כל החסר באונס" on={excusedAll} onChange={setExcusedAll} />
       {!excusedAll && (
         <NumberField
-          label="דקות מוצדקות"
+          label="דקות באונס"
           value={excusedMinutes}
           min={0}
           max={1440}

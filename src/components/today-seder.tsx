@@ -381,7 +381,7 @@ export function TodaySeder({
         <div className="ledger mt-1">
           <LedgerRow label="חסר">{fmtDur(c.missingMin)}</LedgerRow>
           <LedgerRow label="בונוס">{fmtDur(c.bonusMin)}</LedgerRow>
-          <LedgerRow label="מוצדק">{fmtDur(c.excusedMin)}</LedgerRow>
+          <LedgerRow label="באונס">{fmtDur(c.excusedMin)}</LedgerRow>
           <LedgerRow label="נטו" strong>
             {fmtDur(c.netMissingMin)}
           </LedgerRow>

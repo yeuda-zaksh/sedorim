@@ -350,7 +350,7 @@ export function generateInsights(
       tone: "warning",
       category: "opportunity",
       title: `${cur.absenceCount} היעדרויות החודש`,
-      detail: "סמן היעדרויות כמוצדקות כשהן זכאיות לכך.",
+      detail: "סמן היעדרויות כבאונס כשהן זכאיות לכך.",
     });
   }
 
@@ -466,16 +466,16 @@ export function generateInsights(
         id: "excused-high",
         tone: "info",
         category: "trend",
-        title: `${excusedPct}% מהחסר החודש מוצדק`,
-        detail: "רוב ההיעדרויות מסומנות כמוצדקות — תיעוד טוב.",
+        title: `${excusedPct}% מהחסר החודש באונס`,
+        detail: "רוב ההיעדרויות מסומנות כבאונס — תיעוד טוב.",
       });
     } else if (excusedPct < 20 && cur.entries >= 8) {
       out.push({
         id: "excused-low",
         tone: "info",
         category: "opportunity",
-        title: "מעט חסר מסומן כמוצדק",
-        detail: "אם היו סיבות מוצדקות, סמן אותן כדי לקבל תמונה מדויקת.",
+        title: "מעט חסר מסומן כבאונס",
+        detail: "אם היו סיבות באונס, סמן אותן כדי לקבל תמונה מדויקת.",
       });
     }
   }
