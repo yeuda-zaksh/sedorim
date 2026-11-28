@@ -28,7 +28,7 @@ import { logProblem } from "./diagnostics";
  * preference, and a settings field for it only invited someone to break
  * updates by clearing it.
  */
-export const UPDATE_REPO = "Yehuda-Zakesh/sedorim";
+export const UPDATE_REPO = "yeuda-zaksh/sedorim";
 
 export type GithubRelease = {
   tag_name: string;
