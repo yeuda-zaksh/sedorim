@@ -1,0 +1,6 @@
+# Link the Visual C++ runtime into the EXEs instead of depending on
+# VCRUNTIME140.dll / VCRUNTIME140_1.dll. A fresh Windows machine without the
+# "Visual C++ Redistributable" otherwise fails to start with
+# "VCRUNTIME140_1.dll was not found".
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]
